@@ -1,0 +1,508 @@
+:root {
+  --blue: #1a3a8f;
+  --gold: #f5a623;
+  --green-wa: #25d366;
+  --dark-overlay: rgba(0,0,0,0.55);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Open Sans', sans-serif; }
+
+/*  NAVBAR  */
+.navbar {
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  padding: 10px 0;
+}
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--blue) !important;
+  text-decoration: none;
+}
+.navbar-brand img {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+}
+.logo-placeholder {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1a3a8f, #c0392b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 900;
+  font-size: 0.75rem;
+  text-align: center;
+  line-height: 1.1;
+  border: 2px solid #f5a623;
+  flex-shrink: 0;
+}
+.nav-link {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #333 !important;
+  padding: 8px 16px !important;
+  transition: color 0.2s;
+}
+.nav-link.active, .nav-link:hover { color: #e63946 !important; }
+.btn-whatsapp {
+  background: var(--green-wa);
+  color: #fff !important;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 10px 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  border: none;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-whatsapp:hover {
+  background: #1ebe5d;
+  transform: translateY(-1px);
+  color: #fff !important;
+}
+
+/*  HERO / CAROUSEL  */
+#heroCarousel { width: 100%; }
+.hero-slide {
+  position: relative;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0d1b4b 0%, #1a3a8f 60%, #1e4db7 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.hero-slide::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(26,58,143,0.4) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 30%, rgba(245,166,35,0.15) 0%, transparent 50%);
+  z-index: 0;
+}
+.hero-slide::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 45%;
+  background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%);
+  z-index: 1;
+}
+.hero-bg-deco {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+.hero-bg-deco .deco-circle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.07;
+}
+.deco-circle:nth-child(1) { width: 600px; height: 600px; background: #fff; top: -200px; right: -100px; }
+.deco-circle:nth-child(2) { width: 300px; height: 300px; background: var(--gold); bottom: -100px; left: 10%; }
+.deco-circle:nth-child(3) { width: 200px; height: 200px; background: #fff; top: 30%; left: -50px; }
+
+.silhouettes {
+  position: absolute;
+  bottom: 150px;
+  left: 0;
+  right: 0;
+  height: 200px;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  opacity: 0.35;
+}
+.sil {
+  background: #1a1a1a;
+  border-radius: 40% 40% 0 0;
+  position: relative;
+}
+.sil::before {
+  content: '';
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 14px;
+  background: #1a1a1a;
+  border-radius: 50%;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 0 20px;
+  max-width: 900px;
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(26,58,143,0.85);
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 18px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+.hero-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1.1;
+  color: #fff;
+  margin-bottom: 24px;
+}
+.hero-title .highlight-blue {
+  background: var(--blue);
+  padding: 2px 12px;
+  border-radius: 4px;
+}
+.hero-title .highlight-gold {
+  color: var(--gold);
+}
+.hero-subtitle {
+  font-size: clamp(0.95rem, 2vw, 1.15rem);
+  color: rgba(255,255,255,0.88);
+  max-width: 680px;
+  margin: 0 auto 40px;
+  line-height: 1.7;
+}
+
+/*  STATS CARDS  */
+.stats-row {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.stat-card {
+  background: rgba(50,50,50,0.75);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 28px 32px;
+  text-align: center;
+  color: #fff;
+  min-width: 160px;
+  transition: transform 0.3s, background 0.3s;
+}
+.stat-card:hover {
+  transform: translateY(-4px);
+  background: rgba(70,70,70,0.85);
+}
+.stat-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+  font-size: 1.4rem;
+  color: #fff;
+}
+.icon-blue   { background: #3a86ff; }
+.icon-green  { background: #2ec4b6; }
+.icon-orange { background: #f5a623; }
+.icon-purple { background: #c77dff; }
+
+.stat-number {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: 2rem;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.stat-label {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.7);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Carousel indicators */
+.carousel-indicators [data-bs-target] {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  border: none;
+  margin: 0 4px;
+}
+.carousel-indicators .active { background: #fff; }
+.carousel-indicators { bottom: 120px; }
+
+/* Slide variants */
+.hero-slide.slide-2 {
+  background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+}
+.hero-slide.slide-3 {
+  background: linear-gradient(135deg, #1a0533 0%, #3d1a6b 50%, #1a3a8f 100%);
+}
+
+/*  ABOUT SECTION  */
+.section-about {
+  padding: 80px 0;
+  background: #f8f9fa;
+}
+.section-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: 2rem;
+  color: var(--blue);
+  margin-bottom: 8px;
+}
+.section-title span { color: var(--gold); }
+.divider {
+  width: 60px;
+  height: 4px;
+  background: var(--gold);
+  border-radius: 2px;
+  margin: 12px 0 20px;
+}
+.about-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+  height: 100%;
+  border-top: 4px solid var(--blue);
+  transition: transform 0.3s;
+}
+.about-card:hover { transform: translateY(-4px); }
+.about-card .icon-box {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--blue), #3a86ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.5rem;
+  margin-bottom: 18px;
+}
+.about-card h5 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 10px;
+}
+.about-card p { color: #666; font-size: 0.95rem; line-height: 1.7; }
+
+/*  ACTUALITÉS  */
+.section-news { padding: 80px 0; background: #fff; }
+.news-card {
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  transition: transform 0.3s;
+  height: 100%;
+}
+.news-card:hover { transform: translateY(-4px); }
+.news-img {
+  height: 180px;
+  background: linear-gradient(135deg, var(--blue), #3a86ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 3rem;
+}
+.news-body { padding: 20px; }
+.news-date { font-size: 0.78rem; color: #999; margin-bottom: 8px; }
+.news-body h6 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 8px;
+}
+.news-body p { font-size: 0.88rem; color: #666; }
+
+/*  CONTACT  */
+.section-contact { padding: 80px 0; background: #f8f9fa; }
+.contact-form .form-control {
+  border-radius: 10px;
+  border: 1.5px solid #ddd;
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  transition: border-color 0.2s;
+}
+.contact-form .form-control:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(26,58,143,0.1);
+}
+.btn-primary-custom {
+  background: var(--blue);
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 32px;
+  font-size: 1rem;
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-primary-custom:hover {
+  background: #142d72;
+  transform: translateY(-1px);
+}
+.contact-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.contact-info-item .ci-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.contact-info-item p { margin: 0; font-size: 0.92rem; color: #555; }
+.contact-info-item strong { color: #1a1a2e; font-family: 'Montserrat', sans-serif; }
+
+/*  FOOTER  */
+footer {
+  background: #0d1b4b;
+  color: rgba(255,255,255,0.75);
+  padding: 50px 0 20px;
+}
+footer .footer-brand {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: 1.3rem;
+  color: #fff;
+  margin-bottom: 10px;
+}
+footer .footer-brand span { color: var(--gold); }
+footer p { font-size: 0.88rem; line-height: 1.7; }
+footer h6 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 16px;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+footer ul { list-style: none; padding: 0; }
+footer ul li { margin-bottom: 8px; }
+footer ul li a {
+  color: rgba(255,255,255,0.65);
+  text-decoration: none;
+  font-size: 0.88rem;
+  transition: color 0.2s;
+}
+footer ul li a:hover { color: var(--gold); }
+.footer-divider { border-color: rgba(255,255,255,0.1); margin: 30px 0 20px; }
+.footer-bottom { font-size: 0.82rem; color: rgba(255,255,255,0.45); text-align: center; }
+
+/*  NAVBAR SCROLL  */
+.navbar.scrolled { box-shadow: 0 4px 20px rgba(0,0,0,0.12); }
+
+/*  WHATSAPP FLOAT  */
+.wa-float {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 56px;
+  height: 56px;
+  background: var(--green-wa);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.6rem;
+  box-shadow: 0 4px 16px rgba(37,211,102,0.4);
+  z-index: 9999;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.wa-float:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 24px rgba(37,211,102,0.55);
+  color: #fff;
+}
+
+/*  ANIMATE ON SCROLL */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}/*  EFFET DE SOULIGNEMENT ANIMÉ SUR LE MENU (NAVBAR)*/
+
+/* On prépare le lien pour accueillir la ligne rouge */
+.navbar-nav .nav-item .nav-link {
+  position: relative;
+  text-decoration: none;
+  padding-bottom: 5px; /* Espace entre le texte et la future ligne */
+}
+
+/* Création de la ligne invisible au départ (masquée à gauche) */
+.navbar-nav .nav-item .nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;          /* Épaisseur du trait */
+  background-color: #dc3545; /* Couleur rouge (ajustez le code hex si besoin) */
+  
+  /* L'astuce magique : on réduit la taille de la ligne à 0 et on la positionne à gauche */
+  transform: scaleX(0);
+  transform-origin: bottom left;
+  
+  /* Transition fluide pour l'effet de glissement */
+  transition: transform 0.3s ease-in-out;
+}
+
+/* Au survol de la souris (Hover) : la ligne s'étire à sa taille normale (1) */
+.navbar-nav .nav-item .nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* Optionnel : Si vous voulez que l'onglet "Accueil" (actif) reste souligné en permanence */
+.navbar-nav .nav-item .nav-link.active::after {
+  transform: scaleX(1);
+}
